@@ -1,54 +1,92 @@
-# Heather Hill — Portfolio
+# Heather Hill — Portfolio (static site)
 
-Static portfolio site for [heatherhill.co](https://heatherhill.co). Plain HTML5, CSS3, and vanilla JavaScript — no build step, no framework, no dependencies.
+Portfolio site for Heather Hill: digital product, website, content, and systems work. Plain HTML5, CSS3, and vanilla JavaScript. No build step, no framework, no package.json, no dependencies.
 
-## Structure
+## ⚠️ Read this first: domain status
+
+**This repo's Vercel deployment is NOT currently what's live at heatherhill.co.**
+
+- `heatherhill.co` is presently served by **WordPress.com** (confirmed via `curl -I https://heatherhill.co`, which returns `host-header: WordPress.com`). Heather has a Claude-for-WordPress connector and has been building out a WordPress version of this same portfolio (same project names — Hello Brain, At Your Ledger — appear there too).
+- This repo deploys to **`https://heatherhill-portfolio.vercel.app`** only. The custom domain `heatherhill.co` is not attached to the Vercel project (unconfirmed whether it ever was — nothing in this repo's history attaches it).
+- **Open decision, not yet made:** which of the two (this static site, or the WordPress site) is meant to be the real, canonical heatherhill.co going forward. Don't assume either answer. If you're picking this up, ask Heather before doing any of: pointing the domain here, abandoning this repo, or treating WordPress as the throwaway version.
+
+Everything below describes *this* static site and its own deployment, independent of what heatherhill.co currently shows.
+
+## Current state
+
+Everything is real content — there are no more template/placeholder sections. All four project case studies have actual copy, real screenshots, and (where applicable) live links (e.g. Hello Brain is live at gethellobrain.com, mentioned on its project page). The homepage About section uses a real photo (`img/about-me.png`).
+
+Git status as of the last session: **fully merged, no divergent branches, no open PRs.** `main` is the only branch, working tree is clean, and local/origin are in sync at the latest commit. Confirm with:
+
+```bash
+git status
+git log --oneline -1
+git branch -a
+```
+
+## Tech stack
+
+- Static HTML5 / CSS3 / vanilla JS. No framework, no bundler, no `npm install` needed to run it.
+- Fonts: **DM Serif Display** (headings) + **DM Sans** (body), loaded via `@import` at the top of `css/styles.css` from Google Fonts. (The HTML `<head>` files used to also link Playfair Display + Inter from an earlier design pass — those were dead/unused leftovers and have been removed. If you see Playfair or Inter referenced anywhere, that's stale and should be deleted; the CSS is the source of truth for fonts.)
+- Color palette: CSS custom properties at the top of `css/styles.css` — `--cream`, `--paper`, `--espresso` (near-black warm brown, used for text/headlines), `--rust`, `--gold`, `--pink`, `--green`, `--sage`, `--lavender`, `--wine`, `--white`. Change a value there to re-theme the whole site.
+- Visual style: warm neo-brutalist-ish — hard drop-shadow buttons (`box-shadow: Npx Npx 0 var(--espresso)`), a circular "HH" logo badge, a full-bleed alternating-color project list (not a card grid — each project is a full-width colored strip with an image on one side), organic/blob shapes in the About photo and hero.
+
+## File structure
 
 ```
 /
-  index.html            Homepage (hero, throughline, project cards, about, CTA)
-  /css/styles.css        All styling (design tokens, layout, components)
-  /js/main.js             Mobile nav toggle + smooth scroll
-  /projects/              One page per case study
-    hello-brain.html
+  index.html              Homepage: hero, stripe band, throughline, "what I actually do", selected work, about
+  /css/styles.css          All styling — design tokens (colors/fonts) at the top, then components, then responsive overrides at the bottom
+  /js/main.js               Mobile nav toggle + smooth-scroll for in-page anchor links
+  /projects/                One page per case study, same template:
+    hello-brain.html          Hero → The Challenge (dark) → What I Did (light) → Outcome (accent) → back-to-work nav
     at-your-ledger.html
     ai-guides.html
     capaci.html
-  /img/                   Image assets, one folder per project
-  vercel.json             Vercel deployment config
+  /img/
+    about-me.png             Real photo, used in the homepage About section
+    hello-brain/hello-brain-mockup.png
+    at-your-ledger/at-your-ledger-mockup.png
+    ai-guides/ai-guides-mockup.png
+    capaci/capaci-mockup.png
+  vercel.json              Vercel config: clean URLs (no .html in links), security headers, long-cache headers for css/js/img
+  .vercel/project.json     Links this directory to the Vercel project (see Deployment below) — do not delete
+  .gitignore
 ```
 
-## Design system
+No `/img/*/.gitkeep` files remain — every project folder now has its real mockup image, so they're no longer needed as placeholders (they may still be present and are harmless if so).
 
-- **Colors** are defined as CSS custom properties at the top of `css/styles.css` (`--coral`, `--hot-pink`, `--wine`, `--mustard`, `--forest`, `--lavender`, `--espresso`, `--cream`). Change a value there to re-theme the whole site.
-- **Type**: Playfair Display (700 / 700 italic) for headlines, Inter (400 / 500) for body copy. Both load from Google Fonts.
-- Each project page sets its own accent color via an inline `--accent` custom property on `<body>`, so section numbers, the hero eyebrow, and the "next project" link vary per page while staying inside the same system.
+## Deployment
 
-## Updating content
-
-- **Homepage copy** (hero, throughline, about) is locked per the brief. Project card descriptions live in `index.html` inside `.project-card` blocks.
-- **Project case studies**: each file in `/projects/` has four placeholder paragraphs marked `<!-- TEMPLATE: replace with the real project narrative -->`. Replace the `<p class="placeholder">` text with real copy and drop the `placeholder` class once it's final content.
-- **Images**: each project has a folder under `/img/`. Drop a real image into the relevant folder and swap the `<div class="hero-image">` placeholder in that project's HTML for an `<img>` tag pointing at it.
-- **LinkedIn URL**: currently set to `https://www.linkedin.com/in/heatherhill/` in the header, CTA, and footer of every page — update if the real profile URL differs.
+- **GitHub repo:** [feaths/heatherhill-portfolio](https://github.com/feaths/heatherhill-portfolio), branch `main`, public.
+- **Vercel project:** `heatherhill-portfolio` under team `hillheatherm-8171s-projects` (project ID `prj_SROVic4tCStf4MJPkmR0c948ufPB`). The GitHub repo is connected to Vercel via its Git integration, so **every push to `main` auto-deploys to production** — no manual `vercel --prod` needed in normal use.
+- **Live URL:** https://heatherhill-portfolio.vercel.app
+- No environment variables are required (it's a static site). A `.env.local` may exist locally from `vercel link` (holds a `VERCEL_OIDC_TOKEN`) — it's gitignored and not needed for anything in this codebase.
+- To deploy manually if the Git integration is ever disconnected:
+  ```bash
+  npm i -g vercel      # if not already installed
+  vercel link          # re-link if .vercel/project.json is missing or stale
+  vercel --prod
+  ```
 
 ## Local preview
 
-No build step needed. Open `index.html` directly, or serve the folder locally:
+No build step. Either open `index.html` directly in a browser, or serve it so relative links behave exactly like production:
 
 ```bash
 npx serve .
 ```
 
-## Deployment
+## Updating content
 
-Deploys to [Vercel](https://vercel.com) as a static site with zero configuration beyond `vercel.json` (security headers + long-cache headers for static assets).
+- **Homepage copy** (hero, throughline, "what I actually do", about): all in `index.html`, plain text in context — no CMS, just edit the HTML.
+- **Project case studies**: each file in `/projects/` has three real copy sections (`The Challenge`, `What I Did`, `Outcome`) as plain `<p>` tags inside `.section-body` — edit directly, no special markup or placeholder classes to strip anymore.
+- **Images**: each project's hero image and homepage card thumbnail both point at the same file in `/img/<project>/`. Swap the file (keep the same filename, or update both `<img src>` references — one in `index.html`'s `.project-card-media`, one in the project page's `.hero-image`).
+- **LinkedIn URL**: `https://www.linkedin.com/in/hmhill/` — appears in the header nav, hero, throughline, and footer of every page. If it ever changes, it's a simple find-and-replace across all 5 HTML files.
+- **Colors/fonts**: everything is driven by the `:root` custom properties and the `@import` at the top of `css/styles.css`. Change there, not per-element.
 
-```bash
-vercel
-```
+## Known issues / things worth a look
 
-Push to production:
-
-```bash
-vercel --prod
-```
+- The responsive breakpoints in `css/styles.css` are dense (lots of per-component overrides at `860px` and `560px`, including some duplicated rules near the bottom of the file from iterative mockup fixes — e.g. `.about-figure` and `.project-hero .hero-image` are each defined more than once). It works, but a future pass could consolidate it.
+- No automated tests, no linting, no CI — purely static files, verified by hand in-browser.
+- See the domain-status warning at the top of this file before assuming this is "the live site."
