@@ -1,16 +1,19 @@
-# Heather Hill — Portfolio (static site)
+# Heather Hill — Portfolio (static site, NOT the live site)
 
-Portfolio site for Heather Hill: digital product, website, content, and systems work. Plain HTML5, CSS3, and vanilla JavaScript. No build step, no framework, no package.json, no dependencies.
+Plain HTML5/CSS3/vanilla-JS build of Heather Hill's portfolio. No build step, no framework, no package.json, no dependencies.
 
-## ⚠️ Read this first: domain status
+## ⚠️ Read this first: this repo is not heatherhill.co
 
-**This repo's Vercel deployment is NOT currently what's live at heatherhill.co.**
+**heatherhill.co is confirmed live and canonical on WordPress.com.** That is the real, current site — full stop, not an open question.
 
-- `heatherhill.co` is presently served by **WordPress.com** (confirmed via `curl -I https://heatherhill.co`, which returns `host-header: WordPress.com`). Heather has a Claude-for-WordPress connector and has been building out a WordPress version of this same portfolio (same project names — Hello Brain, At Your Ledger — appear there too).
-- This repo deploys to **`https://heatherhill-portfolio.vercel.app`** only. The custom domain `heatherhill.co` is not attached to the Vercel project (unconfirmed whether it ever was — nothing in this repo's history attaches it).
-- **Open decision, not yet made:** which of the two (this static site, or the WordPress site) is meant to be the real, canonical heatherhill.co going forward. Don't assume either answer. If you're picking this up, ask Heather before doing any of: pointing the domain here, abandoning this repo, or treating WordPress as the throwaway version.
+This repo is a separate, earlier static build of the same portfolio concept. It:
+- Deploys only to **`https://heatherhill-portfolio.vercel.app`** via a connected Vercel project. The custom domain `heatherhill.co` is not attached to it and should not be pointed here.
+- Was built and iterated on (via Claude Code) before the WordPress site existed or before it became canonical. It shares project names (Hello Brain, At Your Ledger, AI Guides + Function Maps, Capaci) with the WordPress site but the two codebases are independent — edits here do **not** affect heatherhill.co, and vice versa.
+- Has no action required by default. Nothing here is broken; it's just not the thing that's live. Don't delete the GitHub repo or Vercel project without Heather's explicit say-so — treat it as a dormant reference/prototype unless told otherwise (e.g. "archive this" or "take the Vercel deployment down").
 
-Everything below describes *this* static site and its own deployment, independent of what heatherhill.co currently shows.
+If you're picking this up and were told to work on "Heather's portfolio," **confirm which codebase you're meant to be in** — this repo, or the WordPress site (managed through a WordPress MCP/connector, not git). They are not interchangeable.
+
+Everything below describes *this* static repo and its own (non-production) deployment only.
 
 ## Current state
 
@@ -89,4 +92,4 @@ npx serve .
 
 - The responsive breakpoints in `css/styles.css` are dense (lots of per-component overrides at `860px` and `560px`, including some duplicated rules near the bottom of the file from iterative mockup fixes — e.g. `.about-figure` and `.project-hero .hero-image` are each defined more than once). It works, but a future pass could consolidate it.
 - No automated tests, no linting, no CI — purely static files, verified by hand in-browser.
-- See the domain-status warning at the top of this file before assuming this is "the live site."
+- See the warning at the top of this file: this is not heatherhill.co. Don't attach the domain here or treat this as the production site without explicit instruction.
